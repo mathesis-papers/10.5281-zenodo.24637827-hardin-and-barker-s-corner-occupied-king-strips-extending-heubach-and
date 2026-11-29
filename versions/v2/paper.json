@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 74896,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "0585890fdacbf4c896bb47799f90b1888a3696fced62fd3b469f52f47f747472",
+      "sha256": "0585890fdacbf4c896bb47799f90b1888a3696fced62fd3b469f52f47f747472"
+    },
+    "source": {
+      "bytes": 10341,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "4ccaa3c1084f755a36c3562fc39aa0b5306a1cdba150c9cf194d24a09d9dfb49",
+      "sha256": "4ccaa3c1084f755a36c3562fc39aa0b5306a1cdba150c9cf194d24a09d9dfb49"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "We extend the unrestricted counts of Heubach and Calkin et al. to the two empirical FORMULA entries of OEIS A228502, revision 12 (12 September 2018): Hardin's recurrence and Barker's generating function for four columns with the upper-left cell occupied. A four-state transfer proves both identities. At every width, the reduced denominator for any top-row weighting divides the unrestricted denominator; for the corner constraint, exact checks prove equality at widths one through seven and give the companion generating functions.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 2,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "074df09ddbbef1843ddb383577bfaa827f753e36",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/074df09ddbbef1843ddb383577bfaa827f753e36/D5/S3/Combinatorics/TraceAvoidingArrays/HardinA228502Kings.lean#L298"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 74896,
+      "sha256": "0585890fdacbf4c896bb47799f90b1888a3696fced62fd3b469f52f47f747472",
+      "url": "/api/v1/collected-papers/hardin228502/files/pdf?version=2"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-11-29T10:31:41.647717040Z",
+    "record": "hardin228502",
+    "repository_name": "hardin228502",
+    "source": {
+      "bytes": 10341,
+      "sha256": "4ccaa3c1084f755a36c3562fc39aa0b5306a1cdba150c9cf194d24a09d9dfb49",
+      "url": "/api/v1/collected-papers/hardin228502/files/source?version=2"
+    },
+    "title": "Hardin and Barker's corner-occupied king strips: extending Heubach and Calkin et al.",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-11-29T10:31:41.647717040Z",
+        "revision": "2",
+        "version": 2,
+        "version_label": null
+      }
+    ],
+    "work": "hardin228502"
+  }
+}

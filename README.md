@@ -1,9 +1,27 @@
-# Mathesis paper template
+# Hardin and Barker's corner-occupied king strips: extending Heubach and Calkin et al.
 
-One repository for one exact Mathesis paper version. This template has no selected paper and no example books.
+**Authors:** Haobo Ma, Wenlin Zhang
 
-Authors can start from the [Mathesis LaTeX manuscript template](docs/layer-mathesis/MANUSCRIPT.md) for papers and short notes. Our own short notes use it as their default reference; sections and length follow the mathematical argument.
+We extend the unrestricted counts of Heubach and Calkin et al. to the two empirical FORMULA entries of OEIS A228502, revision 12 (12 September 2018): Hardin's recurrence and Barker's generating function for four columns with the upper-left cell occupied. A four-state transfer proves both identities. At every width, the reduced denominator for any top-row weighting divides the unrestricted denominator; for the corner constraint, exact checks prove equality at widths one through seven and give the companion generating functions.
 
-The upstream books template supplies the machinery; the Mathesis layer supplies the publisher adapter and the [enforced four-zone layout](docs/layer-mathesis/LAYOUT.md).
+- PDF: [frozen public file](paper.pdf)
+- License: CC-BY-4.0
+- Version: 2
+- Mathesis record: [hardin228502](https://mathesis-omega-research.apps.chrono-ai.fun/papers/hardin228502?version=2)
 
-Use [the publisher pipeline](docs/layer-mathesis/PIPELINE.md) to import a public projection with `paper.py fill`. It creates the paper record, one bilingual content skeleton and a generated paper README. Upgrade with `tbook template update`; keep preparation run records outside the repository.
+## How to cite
+
+Haobo Ma, Wenlin Zhang (2026). Hardin and Barker's corner-occupied king strips: extending Heubach and Calkin et al.. Mathesis, version 2. https://mathesis-omega-research.apps.chrono-ai.fun/papers/hardin228502?version=2
+
+## Statement progress
+
+| Statement | Formalization status | Source | Verification basis |
+|---|---|---|---|
+| Theorem (s1) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/074df09ddbbef1843ddb383577bfaa827f753e36/D5/S3/Combinatorics/TraceAvoidingArrays/HardinA228502Kings.lean#L298) | No public receipt |
+| Proposition (s2) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/074df09ddbbef1843ddb383577bfaa827f753e36/D5/S3/Combinatorics/TraceAvoidingArrays/HardinA228502Kings.lean#L298) | No public receipt |
+| Corollary (s3) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/074df09ddbbef1843ddb383577bfaa827f753e36/D5/S3/Combinatorics/TraceAvoidingArrays/HardinA228502Kings.lean#L298) | No public receipt |
+| Corollary (s4) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/074df09ddbbef1843ddb383577bfaa827f753e36/D5/S3/Combinatorics/TraceAvoidingArrays/HardinA228502Kings.lean#L298) | No public receipt |
+
+## Contributions
+
+Original authors are listed above. Formalization contributors and attribution are retained in `formalization/nodes.json`; repository pull requests do not confer verification or credit. Submit formalization attempts through the Mathesis attempt path described in [CONTRIBUTING.md](CONTRIBUTING.md).

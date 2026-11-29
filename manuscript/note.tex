@@ -1,0 +1,278 @@
+% Mathesis LaTeX template for research papers and short notes.
+% Shared typography: A4, 11pt, one column, 1in margins, Latin Modern,
+% and a common counter for mathematical environments.
+% Replace the upper-case placeholders and adapt the sections to the argument.
+% There is no required page count, section count or coverage table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Hardin and Barker's corner-occupied king strips: extending Heubach and Calkin et al.},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Corner-occupied king configurations; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% The title states the result and the question it answers.
+\title{Hardin and Barker's corner-occupied king strips:\\ extending Heubach and Calkin et al.}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore; ChronoAI Pte Ltd, Singapore}
+\date{28 November 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the unrestricted counts of Heubach and Calkin et al.\ to the two empirical
+\texttt{FORMULA} entries of OEIS A228502, revision 12 (12 September 2018):
+Hardin's recurrence and Barker's generating function for four columns with
+the upper-left cell occupied. A four-state transfer proves both identities.
+At every width, the reduced denominator for any top-row weighting divides
+the unrestricted denominator; for the corner constraint, exact checks prove
+equality at widths one through seven and give the companion generating functions.
+\end{abstract}
+
+The \texttt{NAME} field of Hardin's sequence \cite{source} fixes the corner and
+forbids horizontal, vertical and both diagonal contacts. The two
+\texttt{FORMULA} entries are marked empirical, with the second credited to
+Colin Barker. The transfer-matrix method for walks in a finite graph is
+standard \cite[\S4.7]{stanley}. Heubach's tiling recurrence \cite[Theorem 3]{heubach}
+and Calkin et al.'s king counts \cite[pp.~5, 9--10]{calkin} give the same
+width-four denominator for boards \emph{without} a corner constraint.
+Write $a_w(n)$ for the number
+of such configurations on an open $n\times w$ board, with rows and columns
+labeled. Set $a_w(0)=0$, since there is no corner to occupy, and put $a=a_4$.
+
+\begin{theorem}\label{thm:main}
+The initial counts $a(1),\ldots,a(4)$ are $3,5,29,87$. For every $n\ge5$,
+\[a(n)=2a(n-1)+7a(n-2)-2a(n-3)-3a(n-4).\]
+With these initial counts, the recurrence is equivalent to the identity
+in $\mathbb Z[[x]]$
+\[
+\sum_{n\ge0}a(n)x^n=\frac{x(1-x)(3+2x)}{1-2x-7x^2+2x^3+3x^4}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $S_w$ consist of the subsets of $\{1,\ldots,w\}$ containing no consecutive
+columns. Two rows $r,s\in S_w$ are compatible when $|j-j'|>1$ for every
+$j\in r$ and $j'\in s$. Let $T_w(r,s)$ be $1$ for compatible rows and $0$
+otherwise. A board is legal exactly when its rows belong to $S_w$ and its
+successive rows are compatible: rows two or more apart cannot attack.
+Writing $\mathbf 1$ for the all-ones column vector, the number of ways
+to append $k$ rows below $r$ is $(T_w^k\mathbf 1)_r$. Indeed, there is one
+empty continuation, and every nonempty continuation is uniquely specified
+by the next compatible row and its continuation. Thus for $n\ge1$,
+\begin{equation}\label{eq:count}
+a_w(n)=\sum_{r\in S_w:\,1\in r}(T_w^{n-1}\mathbf 1)_r.
+\end{equation}
+
+At width four the row types are the empty row, a single king in an outer
+column, a single king in an inner column, and a pair of kings. For an empty
+row there are $1,2,2,3$ possible successors of the four respective types.
+After $\{1\}$ the possible rows are $\varnothing,\{3\},\{4\}$, and after
+$\{2\}$ they are $\varnothing,\{4\}$; reflection gives the counts for
+$\{4\}$ and $\{3\}$. Each of the three pairs blocks every column in the
+next row. Consequently the number of continuations depends only on the
+type, and the vector $u_k$ of these four counts satisfies
+\[
+u_0=(1,1,1,1)^{\mathsf T},\qquad
+u_{k+1}=Mu_k,\qquad
+M=\begin{pmatrix}1&2&2&3\\1&1&1&0\\1&1&0&0\\1&0&0&0\end{pmatrix}.
+\]
+The top rows containing column $1$ are $\{1\},\{1,3\},\{1,4\}$, so
+$a(n)=(0,1,0,2)u_{n-1}$. The first five continuation vectors, as columns, are
+\[
+[u_0\ u_1\ u_2\ u_3\ u_4]=
+\begin{pmatrix}1&8&21&93&314\\1&3&13&45&172\\1&2&11&34&138\\1&1&8&21&93\end{pmatrix}.
+\]
+These columns give $u_4=2u_3+7u_2-2u_1-3u_0$. Applying $M^k$ and then
+$(0,1,0,2)$ proves the recurrence at height $n=k+5$. The first four
+columns yield the stated initial values. On multiplying the series by the
+denominator, the coefficients in degrees $0$ through $4$ are
+$0,3,-1,-2,0$; all higher coefficients vanish by the recurrence. The
+denominator is invertible because its constant coefficient is $1$.
+\end{proof}
+
+\section{What the unrestricted denominator controls}
+Write $b_w(n)$ for the unrestricted count on an open $n\times w$ board.
+For a row-weight vector $h\in\mathbb Q^{S_w}$, define the weighted series
+$F_h(x)=\sum_{n\ge1} h^{\mathsf T}T_w^{n-1}\mathbf 1\,x^n$.
+The corner count uses $h_r=\mathbf 1_{\{1\in r\}}$, and the unrestricted
+count uses $h=\mathbf 1$.
+
+\begin{proposition}\label{prop:denominator}
+For every $w\ge1$, the reduced denominator of $F_h$ divides that of
+$F_{\mathbf 1}$. All roots of the unrestricted reduced denominator are
+real and simple.
+\end{proposition}
+\begin{proof}
+Write $E_\lambda$ for the orthogonal projection onto the eigenspace of
+the real symmetric matrix $T_w$ with eigenvalue $\lambda$. The empty row
+is compatible with every row, so $\mathbf 1=T_w e_{\varnothing}$ and
+$E_0\mathbf 1=0$. The geometric-series identity gives
+\[
+ F_h(x)=x\sum_{\lambda\ne0}
+   \frac{h^{\mathsf T} E_\lambda\mathbf 1}{1-\lambda x}.
+\]
+For $h=\mathbf 1$ the numerator in each summand after removing $x$ is
+$\|E_\lambda\mathbf 1\|^2$. Thus every eigenvalue with
+$E_\lambda\mathbf 1\ne0$ gives a simple pole of $F_{\mathbf 1}$, while
+no other eigenvalue can give a pole of $F_h$. Both series are rational over
+$\mathbb Q$ by the matrix geometric series, so the resulting divisibility
+holds over $\mathbb Q[x]$.
+\end{proof}
+
+This extends the active-eigenvalue calculation of Calkin et al.\
+\cite[\S2]{calkin} to arbitrary top-row weights. Heubach's Theorem~3
+counts tilings by $1\times1$ and $2\times2$ squares of the $(n+1)\times5$
+rectangle, equivalent to unrestricted kings at the upper-left cells of
+the $2\times2$ tiles. Her basic-block series has denominator $1-x-x^2$
+and numerator $x+6x^2-2x^3-3x^4$, by the first four block counts and their
+Fibonacci recurrence thereafter. Taking the reciprocal of one minus this
+series gives the tiling series, with denominator $D_4=1-2x-7x^2+2x^3+3x^4$.
+Thus the earlier unrestricted counts already force Hardin's recurrence
+by Proposition~\ref{prop:denominator}. The four-state proof also computes
+the initial terms that determine Barker's different numerator.
+
+\section{The companion columns}
+The \texttt{FORMULA} field of Hardin's table A228506 \cite{companion}
+gives coefficients for widths one through five and lists orders $8$ and
+$14$ at widths six and seven. For each row of Table~\ref{tab:width}, the
+coefficient tuple $(c_1,\ldots,c_d)$ gives the recurrence
+$a_w(n)=\sum_{j=1}^d c_j a_w(n-j)$ for $n\ge d+1$. Its order is minimal
+over $\mathbb Q$, even among recurrences required to hold only eventually.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrl>{\raggedright\arraybackslash}p{.62\linewidth}@{}}
+\toprule
+$w$ & $d$ & $|S_w|$ & $(c_1,\ldots,c_d)$ \\
+\midrule
+1 & 2 & 2 & $(1,1)$ \\
+2 & 2 & 3 & $(1,2)$ \\
+3 & 3 & 5 & $(2,3,-2)$ \\
+4 & 4 & 8 & $(2,7,-2,-3)$ \\
+5 & 6 & 13 & $(2,16,1,-27,1,4)$ \\
+6 & 8 & 21 & $(3,30,-17,-138,85,116,-42,-32)$ \\
+7 & 14 & 34 & $(6,50,-171,-514,1800,845,-5430,704,$
+                 $6175,-1762,-2810,870,392,-120)$ \\
+\bottomrule
+\end{tabular}
+\caption{Corner-occupied strip recurrences for widths one through seven.}
+\label{tab:width}
+\end{table}
+
+For the finite certificate, represent a row by its bit mask $r$, with the
+lowest bit denoting column~1. Enumerate $0\le r<2^w$ and keep those with
+$r\mathbin{\&}(r\ll1)=0$. A successor mask $s$ is compatible if its bitwise
+intersection with $r\mathbin{|}(r\ll1)\mathbin{|}(r\gg1)$ is zero, where
+$\ll$ and $\gg$ are shifts and $\mathbin{|}$ is bitwise union. Starting
+with $v_0=\mathbf 1$, form $v_{i+1}(r)$ by summing $v_i(s)$ over all such
+successors. For each row of the table, the finite check in
+\texttt{verify.py} gives
+\[v_d-\sum_{j=1}^{d} c_jv_{d-j}=0\]
+in every coordinate. Applying $T_w^k$ and using \eqref{eq:count} turns
+this finite identity into the asserted all-height recurrence.
+
+For minimality, the same check computes the determinant modulo
+$1\,000\,000\,007$ of the $d\times d$ matrix
+$H=(a_w(i+j+1))_{0\le i,j<d}$ and finds it nonzero at each width. If an
+eventual relation of order $e<d$ held, some nonzero vector
+$(b_0,\ldots,b_e)$ would make $f(n)=\sum_{j=0}^{e}b_j a_w(n+j)$ vanish
+for all sufficiently large $n$. Since $f$ obeys the same recurrence and
+$c_d\ne0$, solving the recurrence backward forces $f(n)=0$ for all
+$n\ge1$. The first $d$ equalities then give a nonzero vector in the
+nullspace of $H$ after padding with zeros, a contradiction.
+
+\begin{corollary}\label{cor:widths}
+At widths $1\le w\le7$, the reduced denominators of the corner-occupied
+and unrestricted series are both $D_w(x)=1-\sum_{j=1}^d c_jx^j$, with
+coefficients from Table~\ref{tab:width}. In particular, no denominator
+factor disappears when the corner is fixed at these widths.
+\end{corollary}
+\begin{proof}
+The vector relation applies to $\mathbf 1^{\mathsf T}$ as well as to
+the corner functional, so both denominators divide $D_w$. A denominator
+of smaller degree for the corner series would give an eventual recurrence
+of smaller order. Proposition~\ref{prop:denominator} then gives equality
+for the unrestricted series as well, with constant term normalized to $1$.
+\end{proof}
+
+\begin{corollary}\label{cor:siblings}
+For $w=1,2,3,5,6$, the corner series has denominator $D_w$ and respective
+numerators
+\begin{align*}
+ &x,\qquad x,\qquad x(2-x),\\
+ &x(5+x-14x^2+x^3+2x^4),\\
+ &x(8-3x-64x^2+41x^3+63x^4-24x^5-18x^6).
+\end{align*}
+\end{corollary}
+\begin{proof}
+Multiply the series in \eqref{eq:count} by $D_w$ and evaluate the
+coefficients through degree $d$ using $v_0,\ldots,v_{d-1}$; the finite
+check gives the displayed polynomials. Every coefficient of larger degree
+vanishes by the recurrence.
+\end{proof}
+
+The first two numerators give the Fibonacci and Jacobsthal identifications
+in the cross-references of A228506 (both indexed from $n=1$).
+Corollary~\ref{cor:siblings} proves the empirical generating functions of
+Barker (A228501 and A228504) and Mathar (A228503) \cite{siblings};
+Table~\ref{tab:width} proves the four companion recurrence entries of
+A228501 and A228503--A228505. Transposing the board preserves the occupied
+corner, so $a_w(n)=a_n(w)$ for $n,w\ge1$; the fixed-width formulas do not
+give a recurrence along the square diagonal A228500.
+
+\section{Proof and verification scope}
+At width four, the Lean declaration \texttt{result} in the namespace
+\texttt{HardinA228502Kings} proves the recurrence for $n\ge5$ and the
+denominator-cleared identity in $\mathbb Z[[x]]$ for the literal board count.
+Its declaration \texttt{finite\_certificate} proves the continuation identity
+over all sixteen Boolean rows, with invalid rows assigned zero.
+See the \href{https://github.com/the-omega-institute/trureturing/blob/074df09ddbbef1843ddb383577bfaa827f753e36/D5/S3/Combinatorics/TraceAvoidingArrays/HardinA228502Kings.lean#L298}{pinned Lean file}.
+The four-state reduction, denominator divisibility and minimality argument
+are written proofs. Table~\ref{tab:width} and Corollary~\ref{cor:siblings}
+use bounded integer vector, determinant and coefficient checks.
+
+\begin{thebibliography}{9}
+\bibitem{source} R.~H. Hardin, \emph{OEIS A228502}, revision 12 (2018),
+\texttt{NAME} and \texttt{FORMULA} (lines 5, 7--8 of the \texttt{.seq} record).
+Generating function contributed
+by C.~Barker, 12 September 2018. \url{https://oeis.org/A228502}.
+\bibitem{companion} R.~H. Hardin, \emph{OEIS A228506}, revision 9 (2025),
+\texttt{NAME}, \texttt{FORMULA} (lines 17--24), and cross-references (lines 30--31).
+\url{https://oeis.org/A228506}.
+\bibitem{siblings} R.~H. Hardin, \emph{OEIS A228501}, rev.~11, and
+\emph{A228503}, rev.~11, \emph{A228504}, rev.~10, and \emph{A228505}, rev.~9:
+\texttt{FORMULA}, lines 7--8, 8--9, 7--8 and 8, respectively.
+\href{https://oeis.org/A228501}{A228501},
+\href{https://oeis.org/A228503}{A228503},
+\href{https://oeis.org/A228504}{A228504},
+\href{https://oeis.org/A228505}{A228505}.
+\bibitem{heubach} S. Heubach, \emph{Tiling an $m$-by-$n$ Area with Squares
+of Size up to $k$-by-$k$ ($m\le5$)}, Congressus Numerantium 140 (1999),
+43--64, Theorem~3 and Table~3.
+\href{https://www.calstatela.edu/sites/default/files/cgtc30.pdf}{Author's PDF}.
+\bibitem{calkin} N.~J. Calkin, K. James, S. Purvis, S. Race, K. Schneider,
+and M. Yancey, \emph{Counting Kings: Explicit Formulas, Recurrence Relations,
+and Generating Functions! Oh My!}, 18 July 2006, \S2, pp.~5 and 9--10,
+Tables 1, 3 and 4.
+\href{https://www.math.clemson.edu/~kevja/PAPERS/Kings1-2005REU.pdf}{Author's PDF}.
+\bibitem{stanley} R.~P. Stanley, \emph{Enumerative Combinatorics}, vol.~1,
+2nd ed., Cambridge University Press, 2012, \S4.7, ``The Transfer-matrix Method.''
+\url{https://math.mit.edu/~rstan/ec/ec1.pdf}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}
